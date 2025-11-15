@@ -1,0 +1,550 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create Invoice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL UI IMPROVEMENTS ===== */
+body {
+  background-color: #f8f9fa;
+  font-size: 16px;
+}
+
+
+/* All inputs, selects, textarea */
+.form-control {
+  border: 1px solid #d0d0d0 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  box-shadow: none !important;
+}
+
+.form-control:focus {
+  border-color: #0f2b66 !important;
+  box-shadow: 0 0 0 2px rgba(15, 43, 102, 0.15) !important;
+}
+
+textarea.form-control {
+  height: 40px !important;
+  resize: none !important;
+  font-size: 14px !important;
+}
+
+/* Invoice card */
+.invoice-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 15px;
+  /* border: 1px solid #e2e2e2; */
+  box-shadow: 0px 3px 12px rgba(0,0,0,0.08);
+}
+
+/* Section Titles */
+.section-title {
+  color: #0f2b66;
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Light grey table */
+.table-bordered {
+  border: 1px solid #cccccc !important;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid #cccccc !important;
+}
+
+/* Header row */
+.table thead th {
+  background: #0f2b66;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Add line item */
+.add-line {
+  color: #0f2b66;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* Logo & QR preview */
+.logo-preview,
+.qr-preview {
+  max-height: 70px;
+  max-width: 140px;
+  object-fit: contain;
+  border: 1px dashed #bfbfbf;
+  padding: 6px;
+  background: #fafafa;
+  display: none;
+}
+
+/* Totals font */
+.totals {
+  font-weight: 700;
+  font-size: 17px;
+}
+  /* Navbar */
+.navbar-custom {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    height: 150px;
+    font-size: 29px;
+    color: {{ navbar.text_color }};
+}
+
+/* Logo + text */
+.navbar-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-logo-title img {
+    width: 90px;
+    height: 90px;
+    border-radius: 40px;
+}
+
+/* Menu Items */
+.navbar-custom a {
+    color: #d4d4d4;
+    font-size: 30px;
+    font-weight: 600;
+    padding: 0 12px;
+    transition: 0.3s;
+}
+.navbar-custom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Login | SignUp gap */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Divider line '|' */
+.navbar-auth span {
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+/* NAVBAR BACKGROUND PATTERN */
+.navbar-pattern {
+    background-color: #1d2257;
+    background-image:
+        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+
+</style>
+</head>
+
+<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
+  <div class="container-fluid">
+
+    <!-- LOGO + TEXT -->
+    <div class="navbar-logo-title">
+      {% if navbar.logo %}
+      <img src="{{ navbar.logo.url }}" alt="Logo">
+      {% endif %}
+      <div>
+        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
+        <small>{{ navbar.subtitle }}</small>
+      </div>
+    </div>
+
+    <!-- CENTER MENU -->
+    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
+      </li>
+    </ul>
+
+    <!-- LOGIN + SIGNUP -->
+    <div class="navbar-auth">
+      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
+      <span>|</span>
+      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+    </div>
+
+  </div>
+</nav>
+<body>
+
+
+<div class="import">
+<!-- Header -->
+<div class="py-4 text-center" style="background:#e9ecef;">
+  <div style="padding:15px 35px; font-size:24px; font-weight:600; border-radius:10px; background-color:#180b80; color:white; display:inline-block;">
+    Invoice Generator
+  </div>
+</div>
+
+<div class="container py-5">
+<div class="invoice-card mx-auto">
+
+<form method="post" enctype="multipart/form-data" id="invoiceForm">
+{% csrf_token %}
+
+<!-- Company Info -->
+<div class="row align-items-start">
+  <div class="col-md-6">
+    <label class="small-muted">Upload Logo</label>
+    <input type="file" id="company_logo" class="form-control mb-2">
+    <img id="logoPreview" class="logo-preview mb-3" src="#" alt="">
+
+    <input class="form-control mb-2" placeholder="Company Name" required>
+    <input class="form-control mb-2" placeholder="Company Address" required>
+    <input class="form-control mb-2" placeholder="City, State" required>
+    <input class="form-control mb-2" placeholder="Country" required>
+  </div>
+
+  <div class="col-md-6 text-end">
+    <h3 style="color:#0f2b66; font-weight:700;">INVOICE</h3>
+  </div>
+</div>
+
+<hr>
+
+<!-- Client & Invoice Info -->
+<div class="row">
+  <div class="col-md-6">
+    <h6 class="section-title">Bill To</h6>
+    <input class="form-control mb-2" placeholder="Client Name" required>
+    <input class="form-control mb-2" placeholder="Client Company">
+    <input class="form-control mb-2" placeholder="Client Address" required>
+    <input class="form-control mb-2" placeholder="City, State" required>
+    <input class="form-control mb-2" placeholder="Country" required>
+  </div>
+
+  <div class="col-md-6">
+
+    <label class="small-muted">Invoice #</label>
+    <input class="form-control mb-2" value="(auto-generated)" disabled>
+
+    <label class="small-muted">Invoice Date</label>
+    <input type="date" class="form-control mb-2" required>
+
+    <label class="small-muted">Due Date</label>
+    <input type="date" class="form-control mb-2" required>
+
+    <label class="small-muted">Amount Paid</label>
+    <input type="number" step="0.01" id="amount_paid" class="form-control mb-2" value="0">
+
+    <label class="small-muted">Amount Due</label>
+    <input type="text" id="amount_due" class="form-control mb-2" readonly>
+  </div>
+</div>
+
+<hr>
+
+<!-- Line Items -->
+<div class="row">
+<div class="col-12">
+
+<h6 class="section-title">Line Items</h6>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Description</th>
+      <th>Qty</th>
+      <th>Rate</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+
+  <tbody id="lineItems">
+    <tr>
+      <td><input type="text" class="form-control" placeholder="Item Name" required></td>
+      <td><input type="number" class="form-control qty" value="1" required></td>
+      <td><input type="number" class="form-control rate" value="0" required></td>
+      <td><input type="text" class="form-control amount" value="0.00" readonly></td>
+    </tr>
+  </tbody>
+</table>
+
+<a id="addLine" class="add-line">+ Add Line Item</a>
+
+</div>
+</div>
+
+<hr>
+
+<!-- Totals -->
+<div class="row justify-content-end">
+  <div class="col-md-6">
+    <h6 class="section-title">Totals</h6>
+
+    <div class="d-flex justify-content-between mb-2">
+      <span>Subtotal</span>
+      <span id="subtotal_display" class="totals">₹ 0.00</span>
+    </div>
+
+    <div class="d-flex justify-content-between mb-2 align-items-center">
+      <span>Tax (%)</span>
+      <input type="number" id="tax_percent" class="form-control mx-2" style="width:100px;" value="0">
+      <span id="tax_display" class="totals">₹ 0.00</span>
+    </div>
+
+    <div class="d-flex justify-content-between mb-2">
+      <span>Total</span>
+      <span id="total_display" class="totals">₹ 0.00</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- Notes + Terms + Payment Info -->
+<div class="row">
+<div class="col-md-6">
+
+  <h6 class="section-title">Notes</h6>
+  <textarea class="form-control mb-3" placeholder="It was great doing business with you."></textarea>
+
+  <h6 class="section-title">Terms & Conditions</h6>
+  <textarea class="form-control mb-3" placeholder="Please make the payment by the due date."></textarea>
+
+  <h6 class="section-title text-primary">Payment Info</h6>
+
+  <input class="form-control mb-2" id="acc_no" placeholder="Account Number">
+  <input class="form-control mb-2" id="acc_name" placeholder="Account Holder Name">
+  <input class="form-control mb-2" id="ifsc" placeholder="IFSC Code">
+
+  <label class="small-muted d-block">Upload QR Code</label>
+  <input type="file" id="qr_upload" class="form-control mb-2">
+  <img id="qrPreview" class="qr-preview" alt="QR Preview">
+
+</div>
+</div>
+
+<hr>
+
+<div class="text-center mt-4">
+  <button type="submit" class="btn btn-primary btn-lg">Generate Invoice</button>
+  <button type="submit" class="btn btn-outline-secondary btn-lg" onclick="recalcAll()">Preview</button>
+</div>
+
+</form>
+</div>
+</div>
+</div>
+<!-- JS SECTION (UNCHANGED COMPLETELY) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ===== YOUR ORIGINAL JS — NOT TOUCHED AT ALL ===== */
+
+/* Currency helpers */
+function formatCurrency(v){ return '₹ '+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function parseCurrency(str){ return parseFloat(str.replace(/[^0-9.-]+/g,"")) || 0; }
+
+/* Recalculate totals */
+function recalcAll(){
+    let subtotal=0;
+    document.querySelectorAll('#lineItems tr').forEach(row=>{
+        const qty=Number(row.querySelector('.qty').value||0);
+        const rate=Number(row.querySelector('.rate').value||0);
+        const amt=qty*rate;
+        row.querySelector('.amount').value=amt.toFixed(2);
+        subtotal+=amt;
+    });
+
+    const taxPercent=Number(document.getElementById('tax_percent').value||0);
+    const tax=subtotal*taxPercent/100;
+    const total=subtotal+tax;
+    const paid=Number(document.getElementById('amount_paid').value||0);
+    const due=total-paid;
+
+    document.getElementById('subtotal_display').innerText=formatCurrency(subtotal);
+    document.getElementById('tax_display').innerText=formatCurrency(tax);
+    document.getElementById('total_display').innerText=formatCurrency(total);
+    document.getElementById('amount_due').value=due.toFixed(2);
+}
+
+/* Add line item */
+document.getElementById('addLine').addEventListener('click', e=>{
+    e.preventDefault();
+    const tbody=document.getElementById('lineItems');
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><input type="text" class="form-control" placeholder="Item Name" required></td>\
+    <td><input type="number" class="form-control qty" value="1"></td>\
+    <td><input type="number" class="form-control rate" value="0"></td>\
+    <td><input type="text" class="form-control amount" value="0.00" readonly></td>';
+    tbody.appendChild(tr);
+    tr.querySelectorAll('.qty,.rate').forEach(el=>el.addEventListener('input',recalcAll));
+});
+
+document.getElementById('tax_percent').addEventListener('input',recalcAll);
+document.getElementById('amount_paid').addEventListener('input',recalcAll);
+
+document.querySelectorAll('#lineItems tr').forEach(row=>
+    row.querySelectorAll('.qty,.rate').forEach(el=>el.addEventListener('input',recalcAll))
+);
+
+recalcAll();
+
+/* File previews */
+function previewFile(inputId,imgId){
+    document.getElementById(inputId).addEventListener('change',function(e){
+        const file=e.target.files[0];
+        if(!file)return;
+        const reader=new FileReader();
+        reader.onload=ev=>{
+            const img=document.getElementById(imgId);
+            img.src=ev.target.result;
+            img.style.display='block';
+        };
+        reader.readAsDataURL(file);
+    });
+}
+previewFile('company_logo','logoPreview');
+previewFile('qr_upload','qrPreview');
+
+/* Gather invoice data */
+function gatherInvoiceData(){
+    const lineItems=[];
+    document.querySelectorAll('#lineItems tr').forEach(row=>{
+        lineItems.push({
+            description: row.querySelector('input[placeholder="Item Name"]').value,
+            qty: Number(row.querySelector('.qty').value||0),
+            rate: Number(row.querySelector('.rate').value||0),
+            amount: Number(row.querySelector('.amount').value||0)
+        });
+    });
+
+    return {
+        company_name: document.querySelector('input[placeholder="Company Name"]').value,
+        company_address: document.querySelector('input[placeholder="Company Address"]').value,
+        company_city_state: document.querySelector('input[placeholder="City, State"]').value,
+        company_country: document.querySelector('input[placeholder="Country"]').value,
+
+        client_name: document.querySelector('input[placeholder="Client Name"]').value,
+        client_company: document.querySelector('input[placeholder="Client Company"]').value,
+        client_address: document.querySelector('input[placeholder="Client Address"]').value,
+        client_city_state: document.querySelectorAll('input[placeholder="City, State"]')[1].value,
+        client_country: document.querySelectorAll('input[placeholder="Country"]')[1].value,
+
+        invoice_date: document.querySelectorAll('input[type="date"]')[0].value,
+        due_date: document.querySelectorAll('input[type="date"]')[1].value,
+        amount_paid: Number(document.getElementById('amount_paid').value||0),
+        amount_due: Number(document.getElementById('amount_due').value||0),
+        tax_percent: Number(document.getElementById('tax_percent').value||0),
+
+        subtotal: parseCurrency(document.getElementById('subtotal_display').innerText),
+        total: parseCurrency(document.getElementById('total_display').innerText),
+
+        notes: document.querySelectorAll('textarea')[0].value,
+        terms: document.querySelectorAll('textarea')[1].value,
+
+        line_items: lineItems,
+
+        payment_info: {
+            account_number: document.getElementById('acc_no').value,
+            account_name: document.getElementById('acc_name').value,
+            ifsc_code: document.getElementById('ifsc').value,
+            qr_image: qrBase64 
+        }
+    };
+}
+
+
+let qrBase64 = "";
+document.getElementById("qr_upload").addEventListener("change", function (event) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        qrBase64 = e.target.result;
+        document.getElementById("qrPreview").src = qrBase64;
+    };
+    reader.readAsDataURL(file);
+});
+
+
+
+
+
+
+
+
+/* Auto-save */
+async function autoSave(){
+    const formData=gatherInvoiceData();
+    const csrfToken=document.querySelector('[name=csrfmiddlewaretoken]').value;
+    try{
+        await fetch("{% url 'save_invoice_progress' %}",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "X-CSRFToken":csrfToken
+            },
+            body:JSON.stringify(formData)
+        });
+        console.log("Auto-saved ✅");
+    }catch(err){
+        console.error("Auto-save failed ❌",err);
+    }
+}
+setInterval(autoSave,5000);
+
+/* Submit */
+document.getElementById('invoiceForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+
+    const formData=gatherInvoiceData();
+    if(!formData.company_name || !formData.client_name || !formData.invoice_date || !formData.due_date){
+        alert("⚠️ Please fill all mandatory fields before generating invoice.");
+        return;
+    }
+
+    const csrfToken=document.querySelector('[name=csrfmiddlewaretoken]').value;
+    try{
+        const res=await fetch("{% url 'invoice_create' %}",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "X-CSRFToken":csrfToken
+            },
+            body:JSON.stringify(formData)
+        });
+
+        const data=await res.json();
+        if(data.status==="success"){
+            window.location.href=data.redirect_url;
+        }else{
+            alert("❌ "+data.message);
+        }
+    }catch(err){
+        alert("Error: "+err.message);
+    }
+});
+</script>
+
+</body>
+</html>

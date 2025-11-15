@@ -1,0 +1,296 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ navbar.site_name }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+  /* Navbar */
+.navbar-custom {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    height: 150px;
+    font-size: 29px;
+    color: {{ navbar.text_color }};
+}
+
+/* Logo + text */
+.navbar-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-logo-title img {
+    width: 90px;
+    height: 90px;
+    border-radius: 40px;
+}
+
+/* Menu Items */
+.navbar-custom a {
+    color: #d4d4d4;
+    font-size: 30px;
+    font-weight: 600;
+    padding: 0 12px;
+    transition: 0.3s;
+}
+.navbar-custom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Login | SignUp gap */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Divider line '|' */
+.navbar-auth span {
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+/* NAVBAR BACKGROUND PATTERN */
+.navbar-pattern {
+    background-color: #1d2257;
+    background-image:
+        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+
+
+    /* ===== Page Layout ===== */
+    body {
+      background-color: rgb(234, 241, 234);
+    }
+    .container {
+      margin-top: 60px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    /* ===== Table Styling ===== */
+    table {
+      background-color: white;
+    }
+    th {
+      background-color: #343a40;
+      color: white;
+      text-align: center;
+    }
+    td {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .btn {
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+
+    /* ===== Service Box Section ===== */
+    .container-box {
+      background-color: rgb(234, 241, 234);
+      width: 100%;
+      margin: 60px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 150px;
+    }
+
+    .info-box {
+      width: 300px;
+      text-align: center;
+      border-radius: 15px;
+      padding: 25px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-8px);
+    }
+
+    .info-box img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .info-box .title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .info-box .subtitle {
+      font-size: 1rem;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    a.info-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @media (max-width: 768px) {
+      .info-box {
+        width: 100%;
+        max-width: 350px;
+      }
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
+  <div class="container-fluid">
+
+    <!-- LOGO + TEXT -->
+    <div class="navbar-logo-title">
+      {% if navbar.logo %}
+      <img src="{{ navbar.logo.url }}" alt="Logo">
+      {% endif %}
+      <div>
+        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
+        <small>{{ navbar.subtitle }}</small>
+      </div>
+    </div>
+
+    <!-- CENTER MENU -->
+    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
+      </li>
+    </ul>
+
+    <!-- LOGIN + SIGNUP -->
+    <div class="navbar-auth">
+      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
+      <span>|</span>
+      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== Invoice Table Section ===== -->
+
+
+<div class="container mt-4">
+
+  <!-- TOP BAR -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+      
+      <!-- LEFT SIDE -->
+      <h1 class="fw-bold" style="color:#0a1a70;">Invoices</h1>
+
+      <!-- RIGHT SIDE BUTTONS -->
+      <div class="d-flex align-items-center gap-2">
+
+          <!-- SEARCH -->
+          <form method="get" class="d-flex">
+              <input type="text" name="q" class="form-control"
+                     placeholder="Search by Client"
+                     style="width:230px; border:2px solid #c7c7c7;">
+          </form>
+
+          <!-- NEW INVOICE -->
+          <a href="{% url 'invoice_create' %}" 
+             class="btn btn-primary fw-semibold">
+              ➕ New Invoice
+          </a>
+
+          <!-- DELETE ALL -->
+          <a href="{% url 'delete_all_invoices' %}"
+             class="btn btn-danger fw-semibold"
+             onclick="return confirm('Delete ALL invoices?');">
+              🗑 
+          </a>
+
+      </div>
+  </div>
+
+
+  <!-- INVOICE TABLE -->
+  {% if invoices %}
+  <div class="table-responsive">
+      <table class="table table-bordered">
+          <thead style="background:#0a1a70; color:white;">
+              <tr>
+                  <th>Invoice</th>
+                  <th>Client</th>
+                  <th>Date</th>
+                  <th>Balance Due</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for inv in invoices %}
+              <tr>
+                  <td>{{ inv.invoice_number }}</td>
+                  <td>{{ inv.client.name }}</td>
+                  <td>{{ inv.invoice_date|date:"d-m-Y" }}</td>
+                  <td>₹ {{ inv.amount_due }}</td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+  </div>
+
+  {% else %}
+  <div class="alert alert-warning text-center mt-3">
+      🚫 No Invoices Found.
+  </div>
+  {% endif %}
+
+</div>
+
+
+<!-- ===== Service Boxes ===== -->
+
+
+<div class="container-box">
+  {% for box in service_boxes %}
+  <a href="#" class="info-link">
+    <div class="info-box">
+      {% if box.image %}
+      <img src="{{ box.image.url }}" alt="{{ box.title }}">
+      {% endif %}
+      <div class="title">{{ box.title }}</div>
+      {% if box.subtitle %}
+      <div class="subtitle">{{ box.subtitle }}</div>
+      {% endif %}
+    </div>
+  </a>
+  {% empty %}
+  <p class="text-center text-muted">No service boxes available.</p>
+  {% endfor %}
+</div>
+
+</body>
+</html>

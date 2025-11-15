@@ -1,0 +1,378 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ navbar.site_name }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+  /* Navbar */
+.navbar-custom {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    height: 150px;
+    font-size: 29px;
+    color: {{ navbar.text_color }};
+}
+
+/* Logo + text */
+.navbar-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-logo-title img {
+    width: 90px;
+    height: 90px;
+    border-radius: 40px;
+}
+
+/* Menu Items */
+.navbar-custom a {
+    color: #d4d4d4;
+    font-size: 30px;
+    font-weight: 600;
+    padding: 0 12px;
+    transition: 0.3s;
+}
+.navbar-custom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Login | SignUp gap */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Divider line '|' */
+.navbar-auth span {
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+/* NAVBAR BACKGROUND PATTERN */
+.navbar-pattern {
+    background-color: #1d2257;
+    background-image:
+        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+
+
+    /* Generator Section */
+    .generator-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 50px;
+      gap: 40px;
+      background-color: rgb(234, 241, 234);
+    }
+
+
+    /* Left Side */
+    .generator-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left; 
+    }
+    .generator-left img {
+      max-width: 90px; 
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .generator-left h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    .generator-left p {
+      font-size: 1.25rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .generator-left .btn {
+      font-size: 1.2rem;
+      padding: 12px 35px;
+      border-radius: 8px;
+      transition: 0.3s;
+      align-self: start; 
+    }
+    .generator-left .btn:hover {
+      background-color: #0056b3;
+    }
+    /* Right Side */
+    .generator-right {
+      flex: 1;
+      text-align: right; 
+    }
+    .generator-right img {
+      max-width: 80%; 
+      height: auto;
+      border-radius: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .generator-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+      }
+      .generator-left, .generator-right {
+        max-width: 100%;
+        text-align: center;
+      }
+      .generator-left .btn {
+        align-self: center;
+      }
+      .generator-right img {
+        margin-top: 30px;
+        max-width: 100%;
+      }
+    }
+
+        body {
+      background-color: #f8f9fa;
+    }
+
+    .feature-box-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    .feature-box {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .feature-box .icon {
+      font-size: 2.5rem;
+      color: #007bff;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .feature-box .content h4 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .feature-box .content p {
+      margin: 5px 0 0;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 576px) {
+      .feature-box {
+        flex-direction: column;
+        text-align: center;
+      }
+      .feature-box .icon {
+        margin: 0 0 10px 0;
+      }
+    }
+
+
+
+    .container-box {
+      max-width: 300px;
+      margin: 50px auto;
+    }
+
+    .info-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      /* margin-bottom: 20px; */
+    }
+
+    .info-box {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 10px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer; 
+    }
+
+    .info-box:hover {
+      background-color: #007bff; 
+      color: #fff;
+    }
+
+    .info-box:hover .icon,
+    .info-box:hover .title {
+      color: #fff; 
+    }
+
+    .info-box .icon {
+      font-size: 2rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      color: #007bff; 
+      transition: color 0.3s;
+    }
+
+    .info-box .title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 22px;
+      max-width: 600px; 
+      margin: 20px auto;
+      color: #555;
+      white-space: normal; 
+      word-wrap: break-word;
+      line-height: 1.4;
+    }
+
+    .container{
+      max-width: 100%;
+      background-color: rgb(234, 241, 234);
+    }
+    .info-card {
+      cursor: pointer;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
+  <div class="container-fluid">
+
+    <!-- LOGO + TEXT -->
+    <div class="navbar-logo-title">
+      {% if navbar.logo %}
+      <img src="{{ navbar.logo.url }}" alt="Logo">
+      {% endif %}
+      <div>
+        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
+        <small>{{ navbar.subtitle }}</small>
+      </div>
+    </div>
+
+    <!-- CENTER MENU -->
+    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
+      </li>
+      <li class="nav-item mx-3">
+        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
+      </li>
+    </ul>
+
+    <!-- LOGIN + SIGNUP -->
+    <div class="navbar-auth">
+      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
+      <span>|</span>
+      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- Generator Section -->
+
+
+<section class="generator-section">
+  <!-- Left Side -->
+  <div class="generator-left">
+    <h1>{{ generator.title }}</h1>
+    <p>{{ generator.subtitle }}</p>
+    <a href="{% url 'invoice_create' %}" class="btn btn-primary">
+    {{ generator.button_text }}
+</a>
+
+  </div>
+
+  <!-- Right Side -->
+  <div class="generator-right">
+    {% if generator.image %}
+      <img src="{{ generator.image.url }}" alt="Generator Image">
+    {% endif %}
+  </div>
+</section>
+
+
+<div class="container-box">
+  {% for box in info_boxes %}
+  <a href="{% url 'invoice_create' %}" class="info-link">
+    <!-- Box: icon + title -->
+    <div class="info-box">
+      <div class="icon">{{ box.icon }}</div>|
+      <div class="title">{{ box.title }}</div>
+    </div>
+</div>
+    <!-- Subtitle outside the box container -->
+    {% if box.subtitle %}
+   <div class="subtitle">{{ box.subtitle }}</div>
+    {% endif %}
+  </a>
+  {% endfor %}
+
+
+
+
+<!-- container -->
+
+
+<div class="container my-5 py-5">
+  <div class="row justify-content-center g-4">
+    {% for container in info_containers %}
+    <div class="col-md-4 col-sm-6">
+      <div class="info-card text-center p-3 h-100">
+        {% if container.image %}
+        <img src="{{ container.image.url }}" alt="{{ container.title }}" class="img-fluid mb-3 rounded" style="max-height:150px;">
+        {% endif %}
+        <h5 class="fw-bold">{{ container.title }}</h5>
+        {% if container.subtitle %}
+        <p class="text-muted">{{ container.subtitle }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
