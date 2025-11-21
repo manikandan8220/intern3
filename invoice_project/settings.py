@@ -85,17 +85,13 @@ DATABASES = {
     }
 }
 
-
-
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_USE_TLS = True
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
-EMAIL_HOST_USER = 'manigvts@gmail.com'
-EMAIL_HOST_PASSWORD = 'mani@9047'
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "ganeshmani23101999@gmail.com"
+EMAIL_HOST_PASSWORD = "ufkbhwmojozkyagt"
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
-
 
 
 

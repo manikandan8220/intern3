@@ -147,6 +147,7 @@ class Client(models.Model):
     address = models.TextField(blank=True)
     city_state = models.CharField(max_length=255, blank=True)
     country = models.CharField(max_length=100, blank=True)
+    email = models.EmailField(max_length=255, blank=True, null=True)   
 
     def __str__(self):
         return self.name

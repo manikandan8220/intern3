@@ -6,14 +6,157 @@
 <title>Create Invoice</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <style>
 
-/* ===== GLOBAL UI IMPROVEMENTS ===== */
-body {
-  background-color: #f8f9fa;
-  font-size: 16px;
+/* ======================================
+   DESKTOP DEFAULT STYLE (UNCHANGED)
+====================================== */
+
+/* Navbar main */
+.navbar-custom {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    height: 150px;
+    font-size: 29px;
+    color: {{ navbar.text_color }};
+
+    /* Sticky navbar */
+    position: sticky;
+    top: 0;
+    z-index: 9999; /* stay above all content */
 }
+
+/* Logo + title */
+.navbar-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-logo-title img {
+    width: 90px;
+    height: 90px;
+    border-radius: 40px;
+}
+
+/* Menu links */
+.navbar-custom a {
+    color: #d4d4d4;
+    font-size: 30px;
+    font-weight: 600;
+    padding: 0 12px;
+    transition: 0.3s;
+}
+.navbar-custom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Login | Signup */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-auth span {
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+/* Background pattern */
+.navbar-pattern {
+    background-color: #1d2257;
+    background-image:
+        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ======================================
+           TABLET RESPONSIVE
+====================================== */
+@media (max-width: 992px) {
+
+  .navbar-custom {
+      height: auto;
+      padding: 15px 12px;
+      text-align: center;
+  }
+
+  .navbar-logo-title img {
+      width: 75px;
+      height: 75px;
+  }
+
+  .navbar-custom a {
+      font-size: 24px;
+  }
+}
+
+/* ======================================
+           MOBILE RESPONSIVE
+====================================== */
+@media (max-width: 768px) {
+
+  /* Navbar becomes vertical */
+  .navbar-custom {
+      height: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+  }
+
+  /* Logo center */
+  .navbar-logo-title {
+      flex-direction: column;
+      text-align: center;
+  }
+
+  .navbar-logo-title img {
+      width: 60px;
+      height: 60px;
+  }
+
+  /* Menu center and smaller */
+  .navbar-nav {
+      flex-direction: column !important;
+      text-align: center;
+  }
+
+  .navbar-custom a {
+      font-size: 20px;
+      padding: 6px 0;
+  }
+
+  /* Login-section center */
+  .navbar-auth {
+      justify-content: center;
+      margin-top: 5px;
+  }
+}
+
+/* ======================================
+         EXTRA SMALL DEVICES
+====================================== */
+@media (max-width: 480px) {
+
+  .navbar-custom {
+      padding: 10px;
+  }
+
+  .navbar-custom a {
+      font-size: 18px;
+  }
+
+  .navbar-logo-title img {
+      width: 55px;
+      height: 55px;
+  }
+}
+
+
+
 
 
 /* All inputs, selects, textarea */
@@ -98,136 +241,83 @@ textarea.form-control {
   font-weight: 700;
   font-size: 17px;
 }
-  /* Navbar */
-.navbar-custom {
-    padding-top: 18px;
-    padding-bottom: 18px;
-    height: 150px;
-    font-size: 29px;
-    color: {{ navbar.text_color }};
-}
-
-/* Logo + text */
-.navbar-logo-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.navbar-logo-title img {
-    width: 90px;
-    height: 90px;
-    border-radius: 40px;
-}
-
-/* Menu Items */
-.navbar-custom a {
-    color: #d4d4d4;
-    font-size: 30px;
-    font-weight: 600;
-    padding: 0 12px;
-    transition: 0.3s;
-}
-.navbar-custom a:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* Login | SignUp gap */
-.navbar-auth {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Divider line '|' */
-.navbar-auth span {
-    font-weight: bold;
-    opacity: 0.7;
-}
-
-/* NAVBAR BACKGROUND PATTERN */
-.navbar-pattern {
-    background-color: #1d2257;
-    background-image:
-        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
-        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-    background-size: 40px 40px;
-}
-
+  
 
 </style>
-</head>
+ </head>
+   <body>
+        
+      <nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
+        <div class="container-fluid">
 
-<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
-  <div class="container-fluid">
+          <!-- LOGO + TEXT -->
+          <div class="navbar-logo-title">
+            {% if navbar.logo %}
+            <img src="{{ navbar.logo.url }}" alt="Logo">
+            {% endif %}
+            <div>
+              <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
+              <small>{{ navbar.subtitle }}</small>
+            </div>
+          </div>
 
-    <!-- LOGO + TEXT -->
-    <div class="navbar-logo-title">
-      {% if navbar.logo %}
-      <img src="{{ navbar.logo.url }}" alt="Logo">
-      {% endif %}
-      <div>
-        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
-        <small>{{ navbar.subtitle }}</small>
+          <!-- CENTER MENU -->
+          <ul class="navbar-nav mx-auto" style="font-size: 20px;">
+            <li class="nav-item mx-3">
+              <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
+            </li>
+            <li class="nav-item mx-3">
+              <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
+            </li>
+            <li class="nav-item mx-3">
+              <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
+            </li>
+          </ul>
+
+          <!-- LOGIN + SIGNUP -->
+          <div class="navbar-auth">
+            <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
+            <span>|</span>
+            <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+          </div>
+
+        </div>
+      </nav>
+
+
+
+
+    <div class="import">
+    <!-- Header -->
+    <div class="py-4 text-center" style="background:#e9ecef;">
+      <div style="padding:15px 35px; font-size:24px; font-weight:600; border-radius:10px; background-color:#180b80; color:white; display:inline-block;">
+        Invoice Generator
       </div>
     </div>
 
-    <!-- CENTER MENU -->
-    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
-      </li>
-    </ul>
+    <div class="container py-5">
+    <div class="invoice-card mx-auto">
 
-    <!-- LOGIN + SIGNUP -->
-    <div class="navbar-auth">
-      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
-      <span>|</span>
-      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+    <form method="post" enctype="multipart/form-data" id="invoiceForm">
+    {% csrf_token %}
+
+    <!-- Company Info -->
+    <div class="row align-items-start">
+      <div class="col-md-6">
+        <label class="small-muted">Upload Logo</label>
+        <input type="file" id="company_logo" class="form-control mb-2">
+        <img id="logoPreview" class="logo-preview mb-3" src="#" alt="">
+
+        <input class="form-control mb-2" placeholder="Company Name" required>
+        <input class="form-control mb-2" placeholder="Company Address" required>
+        <input class="form-control mb-2" placeholder="City, State" required>
+        <input class="form-control mb-2" placeholder="Country" required>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <h3 style="color:#0f2b66; font-weight:700;">INVOICE</h3>
+      </div>
     </div>
-
-  </div>
-</nav>
-<body>
-
-
-<div class="import">
-<!-- Header -->
-<div class="py-4 text-center" style="background:#e9ecef;">
-  <div style="padding:15px 35px; font-size:24px; font-weight:600; border-radius:10px; background-color:#180b80; color:white; display:inline-block;">
-    Invoice Generator
-  </div>
-</div>
-
-<div class="container py-5">
-<div class="invoice-card mx-auto">
-
-<form method="post" enctype="multipart/form-data" id="invoiceForm">
-{% csrf_token %}
-
-<!-- Company Info -->
-<div class="row align-items-start">
-  <div class="col-md-6">
-    <label class="small-muted">Upload Logo</label>
-    <input type="file" id="company_logo" class="form-control mb-2">
-    <img id="logoPreview" class="logo-preview mb-3" src="#" alt="">
-
-    <input class="form-control mb-2" placeholder="Company Name" required>
-    <input class="form-control mb-2" placeholder="Company Address" required>
-    <input class="form-control mb-2" placeholder="City, State" required>
-    <input class="form-control mb-2" placeholder="Country" required>
-  </div>
-
-  <div class="col-md-6 text-end">
-    <h3 style="color:#0f2b66; font-weight:700;">INVOICE</h3>
-  </div>
-</div>
 
 <hr>
 
@@ -311,7 +401,6 @@ textarea.form-control {
       <input type="number" id="tax_percent" class="form-control mx-2" style="width:100px;" value="0">
       <span id="tax_display" class="totals">₹ 0.00</span>
     </div>
-
     <div class="d-flex justify-content-between mb-2">
       <span>Total</span>
       <span id="total_display" class="totals">₹ 0.00</span>
@@ -347,7 +436,7 @@ textarea.form-control {
 <hr>
 
 <div class="text-center mt-4">
-  <button type="submit" class="btn btn-primary btn-lg">Generate Invoice</button>
+  <button type="submit" class="btn btn-lg" style="background-color: #180b80;color: #e9ecef;">Generate Invoice</button>
   <button type="submit" class="btn btn-outline-secondary btn-lg" onclick="recalcAll()">Preview</button>
 </div>
 
@@ -355,58 +444,97 @@ textarea.form-control {
 </div>
 </div>
 </div>
-<!-- JS SECTION (UNCHANGED COMPLETELY) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-/* ===== YOUR ORIGINAL JS — NOT TOUCHED AT ALL ===== */
-
 /* Currency helpers */
-function formatCurrency(v){ return '₹ '+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function formatCurrency(v){ return '₹ ' + Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function parseCurrency(str){ return parseFloat(str.replace(/[^0-9.-]+/g,"")) || 0; }
 
 /* Recalculate totals */
 function recalcAll(){
-    let subtotal=0;
+    let subtotal = 0;
+
     document.querySelectorAll('#lineItems tr').forEach(row=>{
-        const qty=Number(row.querySelector('.qty').value||0);
-        const rate=Number(row.querySelector('.rate').value||0);
-        const amt=qty*rate;
-        row.querySelector('.amount').value=amt.toFixed(2);
-        subtotal+=amt;
+        let qty = Number(row.querySelector('.qty').value || 0);
+        let rate = Number(row.querySelector('.rate').value || 0);
+
+        /* ❌ BLOCK NEGATIVE Qty & Rate */
+        if(qty < 0){ qty = 0; row.querySelector('.qty').value = 0; }
+        if(rate < 0){ rate = 0; row.querySelector('.rate').value = 0; }
+
+        const amt = qty * rate;
+        row.querySelector('.amount').value = amt.toFixed(2);
+        subtotal += amt;
     });
 
-    const taxPercent=Number(document.getElementById('tax_percent').value||0);
-    const tax=subtotal*taxPercent/100;
-    const total=subtotal+tax;
-    const paid=Number(document.getElementById('amount_paid').value||0);
-    const due=total-paid;
+    let taxPercent = Number(document.getElementById('tax_percent').value || 0);
 
-    document.getElementById('subtotal_display').innerText=formatCurrency(subtotal);
-    document.getElementById('tax_display').innerText=formatCurrency(tax);
-    document.getElementById('total_display').innerText=formatCurrency(total);
-    document.getElementById('amount_due').value=due.toFixed(2);
+    /* ❌ BLOCK NEGATIVE TAX */
+    if (taxPercent < 0){
+        taxPercent = 0;
+        document.getElementById('tax_percent').value = 0;
+    }
+
+    const tax = subtotal * taxPercent / 100;
+    const total = subtotal + tax;
+    const paid = Number(document.getElementById('amount_paid').value || 0);
+    const due = total - paid;
+
+    document.getElementById('subtotal_display').innerText = formatCurrency(subtotal);
+    document.getElementById('tax_display').innerText = formatCurrency(tax);
+    document.getElementById('total_display').innerText = formatCurrency(total);
+    document.getElementById('amount_due').value = due.toFixed(2);
 }
 
-/* Add line item */
-document.getElementById('addLine').addEventListener('click', e=>{
-    e.preventDefault();
-    const tbody=document.getElementById('lineItems');
-    const tr=document.createElement('tr');
-    tr.innerHTML='<td><input type="text" class="form-control" placeholder="Item Name" required></td>\
-    <td><input type="number" class="form-control qty" value="1"></td>\
-    <td><input type="number" class="form-control rate" value="0"></td>\
-    <td><input type="text" class="form-control amount" value="0.00" readonly></td>';
-    tbody.appendChild(tr);
-    tr.querySelectorAll('.qty,.rate').forEach(el=>el.addEventListener('input',recalcAll));
+/* LIVE Negative Block on typing */
+document.getElementById('tax_percent').addEventListener('input', function(){
+    if (this.value < 0) this.value = 0;
+    recalcAll();
 });
 
-document.getElementById('tax_percent').addEventListener('input',recalcAll);
-document.getElementById('amount_paid').addEventListener('input',recalcAll);
+document.getElementById('amount_paid').addEventListener('input', recalcAll);
 
-document.querySelectorAll('#lineItems tr').forEach(row=>
-    row.querySelectorAll('.qty,.rate').forEach(el=>el.addEventListener('input',recalcAll))
-);
+/* Add line item row */
+document.getElementById('addLine').addEventListener('click', e=>{
+    e.preventDefault();
+    const tbody = document.getElementById('lineItems');
+    const tr = document.createElement('tr');
+
+    tr.innerHTML =
+        '<td><input type="text" class="form-control" placeholder="Item Name" required></td>\
+        <td><input type="number" class="form-control qty" value="1" min="0"></td>\
+        <td><input type="number" class="form-control rate" value="0" min="0"></td>\
+        <td><input type="text" class="form-control amount" value="0.00" readonly></td>';
+
+    tbody.appendChild(tr);
+
+    /* Add negative block for new row */
+    tr.querySelector('.qty').addEventListener('input', function(){
+        if(this.value < 0) this.value = 0;
+        recalcAll();
+    });
+
+    tr.querySelector('.rate').addEventListener('input', function(){
+        if(this.value < 0) this.value = 0;
+        recalcAll();
+    });
+});
+
+/* Existing rows negative block */
+document.querySelectorAll('.qty').forEach(el=>{
+    el.addEventListener('input', function(){
+        if(this.value < 0) this.value = 0;
+        recalcAll();
+    });
+});
+
+document.querySelectorAll('.rate').forEach(el=>{
+    el.addEventListener('input', function(){
+        if(this.value < 0) this.value = 0;
+        recalcAll();
+    });
+});
 
 recalcAll();
 
@@ -474,8 +602,7 @@ function gatherInvoiceData(){
     };
 }
 
-
-let qrBase64 = "";
+let qrBase64="";
 document.getElementById("qr_upload").addEventListener("change", function (event) {
     const file = event.target.files[0];
     const reader = new FileReader();
@@ -486,17 +613,11 @@ document.getElementById("qr_upload").addEventListener("change", function (event)
     reader.readAsDataURL(file);
 });
 
-
-
-
-
-
-
-
 /* Auto-save */
 async function autoSave(){
-    const formData=gatherInvoiceData();
-    const csrfToken=document.querySelector('[name=csrfmiddlewaretoken]').value;
+    const formData = gatherInvoiceData();
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
     try{
         await fetch("{% url 'save_invoice_progress' %}",{
             method:"POST",
@@ -513,17 +634,19 @@ async function autoSave(){
 }
 setInterval(autoSave,5000);
 
-/* Submit */
+/* Submit Invoice */
 document.getElementById('invoiceForm').addEventListener('submit', async e=>{
     e.preventDefault();
 
     const formData=gatherInvoiceData();
+
     if(!formData.company_name || !formData.client_name || !formData.invoice_date || !formData.due_date){
         alert("⚠️ Please fill all mandatory fields before generating invoice.");
         return;
     }
 
     const csrfToken=document.querySelector('[name=csrfmiddlewaretoken]').value;
+
     try{
         const res=await fetch("{% url 'invoice_create' %}",{
             method:"POST",
@@ -535,16 +658,19 @@ document.getElementById('invoiceForm').addEventListener('submit', async e=>{
         });
 
         const data=await res.json();
+
         if(data.status==="success"){
             window.location.href=data.redirect_url;
         }else{
             alert("❌ "+data.message);
         }
+
     }catch(err){
         alert("Error: "+err.message);
     }
 });
 </script>
+
 
 </body>
 </html>

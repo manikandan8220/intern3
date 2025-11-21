@@ -33,7 +33,9 @@ def client(request):
         "feature_boxes": feature_boxes,
     }
     return render(request, "invoice/client.html", context)
+    
 
+# ............invoice........
 
 
 from django.shortcuts import render
@@ -146,42 +148,8 @@ def login_page(request):
 
 
 
-# ...............signup............................
 
-def signup_page(request):
-    navbar = Navbar.objects.first()
-    return render(request, "invoice/signup.html", {"navbar": navbar})
-
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.decorators import login_required
-from .models import AuthPageSetup
-
-
-def signup_view(request):
-    page = AuthPageSetup.objects.first()
-    if request.user.is_authenticated:
-        return redirect("home")
-
-    if request.method == "POST":
-        company = request.POST.get("company_name")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
-
-        if not company or not email or not password:
-            messages.error(request, "All fields are required.")
-        elif User.objects.filter(username=email).exists():
-            messages.error(request, "Email already exists.")
-        else:
-            user = User.objects.create_user(username=email, email=email, password=password)
-            user.first_name = company
-            user.save()
-            messages.success(request, "Account created successfully! Please login.")
-            return redirect("login")
-
-    return render(request, "auth/signup.html", {"page": page})
+# .........login..............
 
 
 def login_view(request):
@@ -215,17 +183,7 @@ def logout_view(request):
 
 
 
-
-
-
-
-
-
-
 # ....................details...................
-
-
-
 
 
 
@@ -384,39 +342,77 @@ def invoice_success(request, invoice_id):
 # ✅ INVOICE LIST PAGE — show all saved invoices
 # ======================================================
 
-
-
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Invoice, Navbar,ServiceBox
+from .models import Invoice, Navbar, ServiceBox
 
+
+# --- Invoice List Page ---
 def invoices(request):
     navbar = Navbar.objects.first()
-    invoices = Invoice.objects.all().order_by('-invoice_date') 
+    invoices = Invoice.objects.all().order_by('-invoice_date')
     service_boxes = ServiceBox.objects.all()
+
     context = {
         'navbar': navbar,
         'invoices': invoices,
-        "service_boxes": service_boxes,  
+        'service_boxes': service_boxes,
     }
     return render(request, 'invoice/invoices.html', context)
 
-# ✅ Delete invoice view (add this)
-def delete_invoice(request, invoice_id):
-    invoice = get_object_or_404(Invoice, id=invoice_id)
+
+def delete_invoice(request, id):
+    invoice = Invoice.objects.get(id=id)
     invoice.delete()
-    return redirect('invoices')  # refreshes page after delete
-
-
-def delete_all_invoices(request):
-    Invoice.objects.all().delete()
     return redirect('invoices')
 
 
 
 
+# .....mail annupaaa..........
 
 
+from django.http import JsonResponse
+from django.core.mail import EmailMessage
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
 
+@csrf_exempt
+def send_invoice_mail(request):
+
+    if request.method != "POST":
+        print("FILES:", request.FILES)
+        return JsonResponse({"message": "Invalid Request"})
+
+    # ----- PDF FILE -----
+    pdf_file = request.FILES.get("invoice_pdf")
+    if not pdf_file:
+        return JsonResponse({"message": "PDF Not Received!"})
+
+    invoice_id = request.POST.get("invoice_id", "N/A")
+
+    subject = f"Invoice #{invoice_id}"
+    body = (
+        "Dear Customer,\n\n"
+        "Please find your invoice attached.\n\n"
+        "Thank you!\n"
+    )
+
+    mail = EmailMessage(
+        subject,
+        body,
+        settings.DEFAULT_FROM_EMAIL,      # FROM
+        ["manigvts@gmail.com"],           # RECEIVER
+    )
+
+    # ----- ATTACH -----
+    mail.attach("invoice.pdf", pdf_file.read(), "application/pdf")
+
+    # ----- SEND -----
+    try:
+        mail.send()
+        return JsonResponse({"message": "Mail Sent Successfully!"})
+    except Exception as e:
+        return JsonResponse({"message": f"Mail Error: {str(e)}"})
 
 
 
@@ -446,3 +442,52 @@ def party_success(request):
     return render(request, 'invoice/success.html')
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ...........signup............
+
+
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.contrib.auth.models import User
+from django.contrib.auth.hashers import make_password
+
+def signup(request):
+    if request.method == "POST":
+        company_name = request.POST.get("company_name")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+
+        # Empty field check
+        if not company_name or not email or not password:
+            messages.error(request, "All fields are required!")
+            return redirect("signup")
+
+        # Email already exist check
+        if User.objects.filter(username=email).exists():
+            messages.error(request, "Email already registered! Please login.")
+            return redirect("signup")
+
+        # Create new user
+        user = User.objects.create(
+            username=email,
+            first_name=company_name, 
+            password=make_password(password)  
+        )
+
+        messages.success(request, "Account created successfully! Please login.")
+        return redirect("login")
+
+    return render(request, "signup.html")

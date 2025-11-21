@@ -6,13 +6,18 @@
   <title>{{ navbar.site_name }}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-  /* Navbar */
+/* ===================== NAVBAR ===================== */
 .navbar-custom {
     padding-top: 18px;
     padding-bottom: 18px;
     height: 150px;
     font-size: 29px;
     color: {{ navbar.text_color }};
+
+    /* Sticky part */
+    position: sticky;
+    top: 0;
+    z-index: 9999;  /* Keep it on top of other content */
 }
 
 /* Logo + text */
@@ -64,6 +69,7 @@
 
 
 
+
     /* Generator Section */
     .generator-section {
       display: flex;
@@ -107,7 +113,7 @@
       align-self: start; 
     }
     .generator-left .btn:hover {
-      background-color: #0056b3;
+      background-color: #110755;
     }
     /* Right Side */
     .generator-right {
@@ -140,10 +146,6 @@
       }
     }
 
-        body {
-      background-color: #f8f9fa;
-    }
-
     .feature-box-container {
       display: flex;
       justify-content: center;
@@ -171,7 +173,7 @@
 
     .feature-box .icon {
       font-size: 2.5rem;
-      color: #007bff;
+      color: #15114d;
       margin-right: 20px;
       font-weight: bold;
     }
@@ -217,20 +219,18 @@
       align-items: center;
       gap: 15px;
       padding: 15px 10px;
-      background-color: #fff;
+      background-color: #1d1168;
+      color: white;
       border-radius: 12px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      /* box-shadow: 0 5px 15px rgba(0,0,0,0.1); */
       transition: all 0.3s ease;
       cursor: pointer; 
     }
 
-    .info-box:hover {
-      background-color: #007bff; 
-      color: #fff;
-    }
+  
 
-    .info-box:hover .icon,
-    .info-box:hover .title {
+    .info-box .icon,
+    .info-box .title {
       color: #fff; 
     }
 
@@ -238,14 +238,14 @@
       font-size: 2rem;
       font-weight: bold;
       flex-shrink: 0;
-      color: #007bff; 
+      color: #f7f6fa; 
       transition: color 0.3s;
     }
 
     .info-box .title {
       font-size: 1.3rem;
       font-weight: 600;
-      color: #333;
+      color: #f0eded;
       transition: color 0.3s;
     }
 
@@ -307,7 +307,6 @@
       <span>|</span>
       <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
     </div>
-
   </div>
 </nav>
 
@@ -320,7 +319,7 @@
   <div class="generator-left">
     <h1>{{ generator.title }}</h1>
     <p>{{ generator.subtitle }}</p>
-    <a href="{% url 'invoice_create' %}" class="btn btn-primary">
+    <a href="{% url 'invoice_create' %}" class="btn btn-primary" style="background-color: #15114d;">
     {{ generator.button_text }}
 </a>
 
