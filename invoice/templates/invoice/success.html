@@ -1,434 +1,304 @@
+{% extends "invoice/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Invoice #{{ invoice.id }}</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+{% block content %}
+
 
 <style>
 
-/* ============================ NAVBAR ============================ */
 
-/* Navbar main */
-.navbar-custom {
-    padding-top: 18px;
-    padding-bottom: 18px;
-    height: 150px;
-    font-size: 29px;
-    color: {{ navbar.text_color }};
+/* ================= BASE ================= */
 
-    /* Sticky navbar */
-    position: sticky;
-    top: 0;
-    z-index: 9999; /* stay above all content */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
 }
 
-/* Logo + title */
-.navbar-logo-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.navbar-logo-title img {
-    width: 90px;
-    height: 90px;
-    border-radius: 40px;
-}
+/* ================= WRAPPER ================= */
 
-/* Menu links */
-.navbar-custom a {
-    color: #d4d4d4;
-    font-size: 30px;
-    font-weight: 600;
-    padding: 0 12px;
-    transition: 0.3s;
-}
-.navbar-custom a:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* Login | Signup */
-.navbar-auth {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.navbar-auth span {
-    font-weight: bold;
-    opacity: 0.7;
-}
-
-/* Background pattern */
-.navbar-pattern {
-    background-color: #1d2257;
-    background-image:
-        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
-        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-    background-size: 40px 40px;
-}
-
-/* ======================================
-           TABLET RESPONSIVE
-====================================== */
-@media (max-width: 992px) {
-
-  .navbar-custom {
-      height: auto;
-      padding: 15px 12px;
-      text-align: center;
-  }
-
-  .navbar-logo-title img {
-      width: 75px;
-      height: 75px;
-  }
-
-  .navbar-custom a {
-      font-size: 24px;
-  }
-}
-
-/* ======================================
-           MOBILE RESPONSIVE
-====================================== */
-@media (max-width: 768px) {
-
-  /* Navbar becomes vertical */
-  .navbar-custom {
-      height: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-  }
-
-  /* Logo center */
-  .navbar-logo-title {
-      flex-direction: column;
-      text-align: center;
-  }
-
-  .navbar-logo-title img {
-      width: 60px;
-      height: 60px;
-  }
-
-  /* Menu center and smaller */
-  .navbar-nav {
-      flex-direction: column !important;
-      text-align: center;
-  }
-
-  .navbar-custom a {
-      font-size: 20px;
-      padding: 6px 0;
-  }
-
-  /* Login-section center */
-  .navbar-auth {
-      justify-content: center;
-      margin-top: 5px;
-  }
-}
-
-/* ======================================
-         EXTRA SMALL DEVICES
-====================================== */
-@media (max-width: 480px) {
-
-  .navbar-custom {
-      padding: 10px;
-  }
-
-  .navbar-custom a {
-      font-size: 18px;
-  }
-
-  .navbar-logo-title img {
-      width: 55px;
-      height: 55px;
-  }
-}
-/* ============================ INVOICE BOX ============================ */
 
 .invoice-wrapper {
-    /* border: 1px solid red; */
+    width: 100%;
+    background-color: #f5f5f5;
+    padding: 20px;
     display: flex;
-    position: relative;
-    width: 100%;
-    margin-left: -10px;
     justify-content: center;
-    margin-top: 20px;
+    align-items: stretch;
 }
 
-/* ===== OUTER BOX ===== */
-.container-box {
-    background:#fff;
-    border:4px solid #1ba94c;
-    border-radius:12px;
-    max-width:850px;
-    margin:auto;
+/* ================= LEFT STRIP ================= */
+
+
+.left-strip {
+    width: 60px;
+    background-image: url("{% static 'images/flower.png' %}");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 8px 0 0 8px;
+    flex-shrink: 0;
+}
+
+/* ================= INVOICE CONTENT ================= */
+.invoice-content {
+    max-width: 1100px;
     width: 100%;
-    box-shadow:0 5px 15px rgba(0,0,0,0.15);
-    overflow:hidden;
+    background: #fff;
+    border-radius: 0 8px 8px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Header */
+/* ================= HEADER ================= */
 .header-box {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
-    background:#192056;
-    padding:20px;
-    color:white;
-    border-radius:10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 40px;
+    background-color: #192056;
+    color: #ddd;
+    border-bottom: 2px solid #4CAF50;
+    flex-wrap: wrap;
 }
 
 .header-box img {
-    width:80px;
-    background:white;
-    padding:5px;
-    border-radius:6px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
-/* Table */
-.table thead {
-    background:#002060;
-    color:#fff;
+.header-box h4 {
+    margin: 0;
+    font-size: 20px;
 }
-.table th, .table td {
-    text-align:center;
-    vertical-align:middle;
+
+.header-box p {
+    margin: 2px 0;
+    font-size: 14px;
 }
+
+/* ================= CONTENT ================= */
+.px-4 {
+    padding: 20px 40px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+.col-md-6 {
+    width: 50%;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.text-end {
+    text-align: right;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table th,
+table td {
+    border: 1px solid #3b3636;
+    padding: 12px;
+}
+
+table th {
+    background-color: #200e62;
+    color: #fff;
+}
+
 .total-row td {
-    font-weight:700;
+    font-weight: bold;
 }
 
-/* Footer */
+/* ================= FOOTER ================= */
 .footer {
-    padding:20px 30px;
+    padding: 20px 40px;
+    border-top: 2px solid #4CAF50;
+}
+
+.footer-note p {
+    margin: 4px 0;
 }
 
 .qr img {
-    width:130px;
-    height:130px;
-    border:1px solid #ddd;
-    padding:5px;
-    border-radius:8px;
-}
-
-.footer-note {
-    font-size:0.85rem;
-    color:#444;
-    margin-top:20px;
-    border-top:1px solid #ddd;
-    padding-top:10px;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
 }
 
 .green-line {
-    background:#1ba94c;
-    height:6px;
+    height: 8px;
+    background-color: #4CAF50;
+    width: 100%;
+    margin-top: 20px;
 }
 
-/* ======================= PRINT MODE ======================= */
-@media print {
-   
+
+
+
+/* ================= TABLET ================= */
+
+
+@media (max-width: 1024px) {
+    .left-strip {
+        width: 45px;  
+    }
+
     .invoice-content {
-        margin-left: 10px;
+        max-width: calc(100% - 45px);
     }
 }
 
-/* ===================================================================
-        RESPONSIVE MODE — TABLET (max-width: 992px)
-=================================================================== */
-@media (max-width: 992px) {
+/* ================= MOBILE ================= */
 
-    .invoice-content {
-        margin-left: 15px;
-    }
 
-    .header-box img {
-        width: 65px;
-    }
-
-    .header-box h4 {
-        font-size: 20px;
-    }
-
-    .header-box h2 {
-        font-size: 26px !important;
-    }
-}
-
-/* ===================================================================
-        RESPONSIVE MODE — MOBILE (max-width: 768px)
-=================================================================== */
 @media (max-width: 768px) {
 
-    /* Entire container become full width */
     .invoice-wrapper {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
+        padding: 10px;
+        flex-direction: row; 
     }
 
-  
-    /* Right content becomes full width */
+    .left-strip {
+        width: 35px;       
+        border-radius: 6px 0 0 6px;
+    }
+
     .invoice-content {
-        width: 100%;
-        margin-left: 0;
+        border-radius: 0 6px 6px 0;
     }
 
-    /* Invoice box fits mobile */
-    .container-box {
-        border-width: 3px;
-        padding: 0;
-        margin: 0 10px;
-        width: 100%;
-    }
-
-    /* Header becomes vertical */
     .header-box {
         flex-direction: column;
         text-align: center;
-        gap: 10px;
-        padding: 15px;
+        padding: 18px;
     }
 
     .header-box img {
-        width: 60px;
+        width: 55px;
+        height: 55px;
     }
 
-    .header-box h4 {
-        font-size: 18px;
-    }
-
-    .header-box h2 {
-        font-size: 24px !important;
-    }
-
-    /* Table responsive scroll */
-    .table {
-        font-size: 14px;
-    }
-
-    .table-responsive {
+    .col-md-6 {
         width: 100%;
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 550px;
-    }
-
-    /* Footer adjustments */
-    .footer {
-        padding: 15px;
-    }
-
-    .qr img {
-        width: 110px;
-        height: 110px;
+        margin-bottom: 12px;
     }
 
     .text-end {
-        text-align: center !important;
+        text-align: left;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+
+@media (max-width: 480px) {
+
+    .left-strip {
+        width: 28px;   
+    }
+
+    .header-box h4 {
+        font-size: 15px;
+    }
+
+    .header-box p {
+        font-size: 12px;
+    }
+
+    table th,
+    table td {
+        font-size: 12px;
+        padding: 6px;
     }
 }
 
 
 
+/* ...........a4 sheet......... */
 
-
-
-
-
-
-
-/* ===================== LEFT STRIP + WRAPPER (DESKTOP — PERFECT MERGED) ===================== */
-
-<style>
-/* Wrapper */
-.invoice-wrapper {
-  display: flex;
-  background: #fafafa;
+.invoice-wrapper img {
+    max-width: 100%;
+    height: auto;
 }
 
-/* LEFT STRIP WITH FLOWER IMAGE */
-.left-strip {
-  width: 15mm;               /* exact thickness requested */
-  min-width: 5mm;
-  background-image: url("{% static 'images/flower.png' %}");
-  background-size: cover;   /* makes flower perfect and sharp */
-  background-repeat: no-repeat;
-  background-position: center top; 
-  border-right: 1px solid rgba(0,0,0,0.08);
-  box-shadow: 3px 0 12px rgba(0,0,0,0.15);
+
+.header-box img {
+    width: 70px !important;   
+    height: auto !important;
 }
 
-/* PRINT FRIENDLY */
+
+.qr img {
+    width: 110px !important;
+    height: 110px !important;
+    object-fit: contain;
+}
+
+@page {
+    size: A4;
+    margin: 8mm;
+}
+
 @media print {
-  .left-strip {
-    box-shadow: none;
-    border-right: none;
-  }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    button, .btn-area {
+        display: none !important;
+    }
+
+    .invoice-wrapper {
+        width: 194mm !important;
+        margin: auto !important;
+        box-shadow: none !important;
+        transform: scale(0.97);   
+        transform-origin: top center;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    p, td, th {
+        line-height: 1.4;
+    }
 }
-</style>
-
-
 
 
 </style>
+
 </head>
 <body>
 
-
-<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
-  <div class="container-fluid">
-
-    <!-- LOGO + TEXT -->
-    <div class="navbar-logo-title">
-      {% if navbar.logo %}
-      <img src="{{ navbar.logo.url }}" alt="Logo">
-      {% endif %}
-      <div>
-        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
-        <small>{{ navbar.subtitle }}</small>
-      </div>
-    </div>
-
-    <!-- CENTER MENU -->
-    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
-      </li>
-    </ul>
-
-    <!-- LOGIN + SIGNUP -->
-    <div class="navbar-auth">
-      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
-      <span>|</span>
-      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
-    </div>
-
-  </div>
-</nav>
-
+<script>
+function printInvoicePerfect() {
+    window.print();
+}
+</script>
 
 
 <!-- CLIENT INVOICE BUTTON -->
-
 
 <div style="text-align:center; margin:30px 0;">
     <button id="clientBtn"
@@ -457,13 +327,13 @@
 
 
 <div class="btn-area py-2 text-center">
-  <button class="mx-2"
-          style="background-color:#0d6efd; color:white; padding:16px 40px; 
-                 font-size:18px; font-weight:600; border:none; border-radius:10px; 
-                 box-shadow:0 4px 10px rgba(0,0,0,0.12); cursor:pointer;"
-          onclick="window.print()">
-      🖨 Print
-  </button>
+
+    <button onclick="printInvoicePerfect()"
+        style="background-color:#0d6efd; color:white; padding:16px 40px;
+            font-size:18px; font-weight:600; border:none; border-radius:10px;">
+        🖨 Print
+    </button>
+
 
  <button id="downloadBtn" class="mx-2"
         style="background-color:#198754; color:white; padding:16px 40px; font-size:18px; font-weight:600; border:none; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.12); cursor:pointer;">
@@ -482,161 +352,221 @@
 <!-- ===================== CSS FOR LEFT STRIP ===================== -->
 
 
+
 <div class="invoice-wrapper">
-    <!-- LEFT SIDE IMAGE STRIP -->
-    <div class="left-strip"></div>
-    <!-- RIGHT CONTENT -->
+    <div class="left-strip"></div> 
     <div class="invoice-content">
-        <!-- ===================== INVOICE BOX ===================== -->
-        <div class="container-box" id="invoiceBox">
-            <!-- Header -->
-            <div class="header-box">
-                <div style="display:flex; align-items:center; gap:20px;">
-                    <img src="{% static 'images/logo.jpeg' %}" alt="Company Logo">
-                    <div>
-                        <h4>{{ invoice.company.name|upper }}</h4>
-                        <p>{{ invoice.company.address }}, <br> {{ invoice.company.city_state }}</p>
-                        <p>{{ invoice.company.country }}</p>
-                    </div>
-                </div>
-                <div style="text-align:right;">
-                    <h2 style="margin:0; font-size:32px; font-weight:800;">INVOICE</h2>
+        <!-- Header -->
+        <div class="header-box">
+            <div style="display:flex; align-items:center; gap:20px; border-radius: 50%;">
+                <img src="{% static 'images/logo.jpeg' %}" alt="Company Logo">
+                <div>
+                    <h4>{{ invoice.company.name|upper }}</h4>
+                    <p>{{ invoice.company.address }}, <br> {{ invoice.company.city_state }}</p>
+                    <p>{{ invoice.company.country }}</p>
                 </div>
             </div>
+            <div style="text-align:right;">
+                <h2 style="margin:0; font-size:32px; font-weight:800;">INVOICE</h2>
+            </div>
+        </div>
 
-            <!-- Invoice Details -->
-            <div class="px-4 py-3">
-                <div class="row">
-                    <div class="col-md-6">
-                        <p>
-                            <strong>Invoice to:</strong><br>
-                            {{ invoice.client.name }}<br>
-                            {{ invoice.client.company }}<br>
-                            {{ invoice.client.address }}<br>
-                            {{ invoice.client.city_state }}, {{ invoice.client.country }}
-                        </p>
-                    </div>
+        <!-- Invoice Details -->
+        <div class="px-4 py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Invoice to:</strong><br>
+                        {{ invoice.client.name }}<br>
+                        {{ invoice.client.company }}<br>
+                        {{ invoice.client.address }}<br>
+                        {{ invoice.client.city_state }}, {{ invoice.client.country }}
+                    </p>
+                </div>
 
-                    <div class="col-md-6 text-end">
-                        <p>
-                            <strong>Invoice #:</strong> {{ invoice.id }}<br>
-                            <strong>Invoice Date:</strong> {{ invoice.invoice_date }}<br>
-                            <strong>Due Date:</strong> {{ invoice.due_date }}<br>
-                            <strong>Amount Paid:</strong> ₹ {{ invoice.total }}
-                        </p>
-                    </div>
+                <div class="col-md-6 text-end">
+                    <p>
+                        <strong>Invoice #:</strong> {{ invoice.id }}<br>
+                        <strong>Invoice Date:</strong> {{ invoice.invoice_date }}<br>
+                        <strong>Due Date:</strong> {{ invoice.due_date }}<br>
+                        <strong>Amount Paid:</strong> ₹ {{ invoice.total }}
+                    </p>
                 </div>
             </div>
+        </div>
 
-            <!-- Table -->
-            <div class="px-4">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Item Name & Description</th>
-                            <th>Qty</th>
-                            <th>Rate</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in invoice.items.all %}
-                        <tr>
-                            <td>{{ item.description }}</td>
-                            <td>{{ item.quantity }}</td>
-                            <td>₹ {{ item.rate }}</td>
-                            <td>₹ {{ item.amount }}</td>
-                        </tr>
-                        {% endfor %}
+        <!-- Table -->
+        <div class="px-4">
+            <table>
+                <thead>
+                    <tr style="background-color: #192056;">
+                        <th>Item Name & Description</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in invoice.items.all %}
+                    <tr>
+                        <td>{{ item.description }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹ {{ item.rate }}</td>
+                        <td>₹ {{ item.amount }}</td>
+                    </tr>
+                    {% endfor %}
 
-                        <tr class="total-row">
-                            <td colspan="3" class="text-end">TOTAL</td>
-                            <td>₹ {{ invoice.total }}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <tr class="total-row">
+                        <td colspan="3" class="text-end">TOTAL</td>
+                        <td>₹ {{ invoice.total }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-            <!-- Payment Info -->
-            <div class="footer">
-                <h6 class="fw-bold text-primary mb-2">Payment Info</h6>
+        <!-- Payment Info -->
 
-                {% if payment %}
-                    <p>Account Name: <b>{{ payment.account_name }}</b></p>
-                    <p>Account Number: <b>{{ payment.account_number }}</b></p>
-                    <p>IFSC Code: <b>{{ payment.ifsc_code }}</b></p>
-                {% endif %}
+        <div class="footer">
+            <h6 class="fw-bold text-primary mb-2">Payment Info</h6>
 
-                <div class="row mt-3">
-                    <div class="col-md-6 text-center">
-                        <div class="qr">
-                            <img src="{% static 'images/qr.png' %}" alt="QR Code">
-                            <p class="small text-muted mt-1">Please scan QR code for easy payment</p>
-                        </div>
-                    </div>
+            {% if payment %}
+                <p>Account Name: <b>{{ payment.account_name }}</b></p>
+                <p>Account Number: <b>{{ payment.account_number }}</b></p>
+                <p>IFSC Code: <b>{{ payment.ifsc_code }}</b></p>
+            {% endif %}
 
-                    <div class="col-md-6 text-end">
-                        <p>
-                            <strong>ACKNOWLEDGED BY</strong><br><br>
-                            _________________________<br>
-                            <b>Authorized Sign</b>
-                        </p>
+            <div class="row mt-3">
+                <div class="col-md-6 text-center">
+                    <div class="qr">
+                        <img src="{% static 'images/qr.png' %}" alt="QR Code">
+                        <p class="small text-muted mt-1">Please scan QR code for easy payment</p>
                     </div>
                 </div>
 
-                <div class="footer-note">
-                    <p><b>Notes:</b> {{ invoice.notes }}</p>
-                    <p><b>Terms:</b> {{ invoice.terms }}</p>
-
-                    <p class="mt-2 text-center">
-                        It was great doing business with you.<br>
-                        Thank you!
+                <div class="col-md-6 text-end">
+                    <p>
+                        <strong>ACKNOWLEDGED BY</strong><br><br>
+                        _________________________<br>
+                        <b>Authorized Sign</b>
                     </p>
                 </div>
             </div>
 
-            <div class="green-line"></div>
+            <div class="footer-note">
+                <p><b>Notes:</b> {{ invoice.notes }}</p>
+                <p><b>Terms:</b> {{ invoice.terms }}</p>
+
+                <p class="mt-2 text-center">
+                    It was great doing business with you.<br>
+                    Thank you!
+                </p>
+            </div>
         </div>
+        <div class="green-line"></div>
     </div>
 </div>
 
-
 <!-- DOWNLOAD SCRIPT -->
 
-
 <script>
-document.getElementById("downloadBtn").addEventListener("click", function () {
-    
-    const invoice = document.querySelector(".invoice-wrapper");
 
-    html2canvas(invoice, {
-        scale: 3,              
-        useCORS: true
-    }).then(canvas => {
-        
-        const imgData = canvas.toDataURL("image/png");
-        const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+function printInvoicePerfect() {
+    const invoice = document.querySelector(".invoice-wrapper").innerHTML;
+    const printWindow = window.open("", "", "width=900,height=650");
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Invoice Print</title>
 
-        let pdfWidth = pdf.internal.pageSize.getWidth();
-        let pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+            <style>
+                @page {
+                    size: A4;
+                    margin: 8mm;
+                }
 
-        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-        pdf.save("invoice.pdf");
-    });
-});
+                body {
+                    margin: 0;
+                    padding: 0;
+                    font-family: Arial, sans-serif;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+
+                /* ===== IMAGE SIZE CONTROL ===== */
+
+                /* Company logo */
+                .header-box img {
+                    width: 50px !important;
+                    height: 50px !important;
+                    object-fit: contain !important;
+                    border-radius: 50%;
+                }
+
+                /* QR code */
+                .qr img {
+                    width: 90px !important;
+                    height: 90px !important;
+                    object-fit: contain !important;
+                }
+
+                /* Left side strip */
+                .left-strip {
+                    width: 40px !important;
+                }
+
+                /* Tables */
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                table th, table td {
+                    border: 1px solid #333;
+                    padding: 10px;
+                    font-size: 13px;
+                }
+
+                /* Header color */
+                .header-box {
+                    background: #192056 !important;
+                    color: #fff !important;
+                }
+
+                /* Remove buttons */
+                button {
+                    display: none !important;
+                }
+
+                /* Wrapper */
+                .invoice-wrapper {
+                    width: 190mm;
+                    margin: auto;
+                }
+            </style>
+        </head>
+
+        <body onload="window.print(); window.close();">
+            <div class="invoice-wrapper">
+                ${invoice}
+            </div>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
 </script>
 
 
 <!-- ===================== REQUIRED LIBRARIES ===================== -->
 
 
-<!-- ===================== REQUIRED LIBRARIES ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2snapshot/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-
-<!-- ===================== SEND MAIL PDF SCRIPT ===================== -->
 <script>
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -683,12 +613,10 @@ document.getElementById("downloadBtn").addEventListener("click", function () {
 
 
 <script>
+
 document.addEventListener("DOMContentLoaded", function () {
-
     const downloadBtn = document.getElementById("downloadBtn");
-
     downloadBtn.addEventListener("click", function () {
-
         const element = document.querySelector(".invoice-wrapper");
 
         html2pdf()
@@ -700,16 +628,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 html2canvas: { scale: 3, useCORS: true }, 
                 jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
             })
-            .save();   // 🔥 PDF AUTO DOWNLOAD
+            .save();  
     });
 
 });
 </script>
 
 
-
-
-
-    </div> 
-  </body>
-</html>
+{% endblock %}

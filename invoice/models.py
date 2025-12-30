@@ -89,9 +89,9 @@ class AdminLoginPage(models.Model):
     def __str__(self):
         return self.company_name
 
-
 # signup
 from django.db import models
+
 class AuthPageSetup(models.Model):
     company_title = models.CharField(max_length=100, default="My Invoice App")
     subtitle = models.CharField(max_length=150, default="Invoicing made simple")
@@ -100,6 +100,7 @@ class AuthPageSetup(models.Model):
 
     def __str__(self):
         return self.company_title
+
 
 
 # invoice
@@ -114,9 +115,9 @@ class ServiceBox(models.Model):
 
 
 
-
-
 # .........details............
+
+
 
 import random
 import string
@@ -197,8 +198,6 @@ class PaymentInfo(models.Model):
 
     def __str__(self):
         return f"Payment Info for {self.invoice.invoice_number}"
-
-
 
 
 

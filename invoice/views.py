@@ -52,101 +52,120 @@ def invoices(request):
     return render(request, "invoice/invoices.html", context)
 
 
-# .....................login..................
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# .....................signup page..................
 
 
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
-from .models import AdminLoginPage, Navbar, Generator, InfoBox, InfoContainer
+from .models import AuthPageSetup
 
-# -----------------------
-# Login View
-# -----------------------
-def admin_login(request):
-    page = AdminLoginPage.objects.first()
-    if request.user.is_authenticated:
-        return redirect("home")
-
-    error = None
+def signup_page(request):
+    page = AuthPageSetup.objects.first()
     if request.method == "POST":
-        username_or_email = request.POST.get("username")
+        
+        username = request.POST.get("email")  
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        company_name = request.POST.get("company_name")
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "User already registered.")
+            return redirect("signup")
+
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "Email already exists.")
+            return redirect("signup")
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=company_name
+        )
+
+        user.save()
+        messages.success(request, "Signup successful! Please login.")
+        return redirect("login")
+
+    return render(request, "invoice/signup.html", {"page": page})
+
+
+
+
+
+
+
+
+
+
+
+# -----------------------
+# LOGIN
+# -----------------------
+def login_page(request):
+    page = AuthPageSetup.objects.first()
+    
+    if request.method == "POST":
+        username = request.POST.get("email")
         password = request.POST.get("password")
 
-        # Login via username or email
-        try:
-            user_obj = User.objects.get(email=username_or_email)
-            username = user_obj.username
-        except User.DoesNotExist:
-            username = username_or_email
-
         user = authenticate(request, username=username, password=password)
-        if user is not None:
+
+        if user:
             login(request, user)
             return redirect("home")
         else:
-            error = "Invalid Username or Password"
-
-    return render(request, "invoice/login.html", {"page": page, "error": error})
-
-# -----------------------
-# Signup View
-# -----------------------
-def signup_page(request):
-    page = AdminLoginPage.objects.first()
-    error = None
-    if request.method == "POST":
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
-        confirm = request.POST.get("confirm")
-
-        if password != confirm:
-            error = "Passwords do not match"
-        elif User.objects.filter(username=username).exists():
-            error = "Username already exists"
-        elif User.objects.filter(email=email).exists():
-            error = "Email already exists"
-        else:
-            User.objects.create_user(username=username, email=email, password=password)
+            messages.error(request, "Invalid email or password.")
             return redirect("login")
 
-    return render(request, "invoice/signup.html", {"page": page, "error": error})
+    return render(request, "invoice/login.html", {"page": page})
+
 
 # -----------------------
-# Home Page
+# HOME PAGE
 # -----------------------
 @login_required(login_url="login")
 def admin_home(request):
-    navbar = Navbar.objects.first()
-    generator = Generator.objects.first()
-    info_boxes = InfoBox.objects.all()
-    info_containers = InfoContainer.objects.all()
+    return render(request, "invoice/home.html")
 
-    context = {
-        "navbar": navbar,
-        "generator": generator,
-        "info_boxes": info_boxes,
-        "info_containers": info_containers,
-        "page": AdminLoginPage.objects.first(),
-    }
-    return render(request, "invoice/home.html", context)
 
 # -----------------------
-# Logout
+# LOGOUT
 # -----------------------
-def admin_logout(request):
+def logout_view(request):
     logout(request)
+    messages.success(request, "Logged out successfully.")
     return redirect("login")
-
-
-def login_page(request):
-    navbar = Navbar.objects.first()
-    return render(request, "invoice/login.html", {"navbar": navbar})
-
-
-
 
 
 # .........login..............
@@ -183,7 +202,7 @@ def logout_view(request):
 
 
 
-# ....................details...................
+# ....................details page...................
 
 
 
@@ -206,9 +225,9 @@ def parse_date(value):
         return None
 
 
-# ======================================================
-# ✅ CREATE INVOICE
-# ======================================================
+
+# ..... CREATE INVOICE......
+
 
 
 @csrf_exempt
@@ -232,10 +251,9 @@ def create_invoice(request):
                 }
             )
 
-
-            
-
             # ----- Client -----
+
+
             client, _ = Client.objects.get_or_create(
                 name=data.get("client_name"),
                 defaults={
@@ -247,6 +265,8 @@ def create_invoice(request):
             )
 
             # ----- Invoice -----
+
+
             invoice = Invoice.objects.create(
                 company=company,
                 client=client,
@@ -262,6 +282,7 @@ def create_invoice(request):
             )
 
             # ----- Line items -----
+
             for item in data.get("line_items", []):
                 InvoiceItem.objects.create(
                     invoice=invoice,
@@ -280,7 +301,6 @@ def create_invoice(request):
                     ifsc_code=pay.get("ifsc_code", ""),
                 )
 
-            # ✅ Redirect to success page after save
             return JsonResponse({
                 "status": "success",
                 "redirect_url": f"/success/{invoice.id}/"
@@ -295,6 +315,8 @@ def create_invoice(request):
 
 
 # ---------- Auto-Save Invoice Progress ----------
+
+
 @csrf_exempt
 def save_invoice_progress(request):
     """Temporarily save progress (draft)."""
@@ -306,6 +328,9 @@ def save_invoice_progress(request):
             return JsonResponse({"status": "error", "message": str(e)}, status=400)
 
     return HttpResponseBadRequest("Invalid request method")
+
+
+
 
 
 # ======================================================
@@ -338,15 +363,13 @@ def invoice_success(request, invoice_id):
     })
 
 
-# ======================================================
-# ✅ INVOICE LIST PAGE — show all saved invoices
-# ======================================================
+
+# ........NVOICE LIST PAGE — show all saved invoices.............
+
 
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Invoice, Navbar, ServiceBox
 
-
-# --- Invoice List Page ---
 def invoices(request):
     navbar = Navbar.objects.first()
     invoices = Invoice.objects.all().order_by('-invoice_date')
@@ -358,7 +381,6 @@ def invoices(request):
         'service_boxes': service_boxes,
     }
     return render(request, 'invoice/invoices.html', context)
-
 
 def delete_invoice(request, id):
     invoice = Invoice.objects.get(id=id)
@@ -400,8 +422,8 @@ def send_invoice_mail(request):
     mail = EmailMessage(
         subject,
         body,
-        settings.DEFAULT_FROM_EMAIL,      # FROM
-        ["manigvts@gmail.com"],           # RECEIVER
+        settings.DEFAULT_FROM_EMAIL,      
+        ["manigvts@gmail.com"],           
     )
 
     # ----- ATTACH -----
@@ -416,12 +438,7 @@ def send_invoice_mail(request):
 
 
 
-
-
-
-
-
-
+#............ not a page..........
 
 
 from django.shortcuts import render, redirect
@@ -443,51 +460,3 @@ def party_success(request):
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-# ...........signup............
-
-
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.contrib.auth.models import User
-from django.contrib.auth.hashers import make_password
-
-def signup(request):
-    if request.method == "POST":
-        company_name = request.POST.get("company_name")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
-
-        # Empty field check
-        if not company_name or not email or not password:
-            messages.error(request, "All fields are required!")
-            return redirect("signup")
-
-        # Email already exist check
-        if User.objects.filter(username=email).exists():
-            messages.error(request, "Email already registered! Please login.")
-            return redirect("signup")
-
-        # Create new user
-        user = User.objects.create(
-            username=email,
-            first_name=company_name, 
-            password=make_password(password)  
-        )
-
-        messages.success(request, "Account created successfully! Please login.")
-        return redirect("login")
-
-    return render(request, "signup.html")

@@ -1,172 +1,124 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
   <title>Sign Up | {{ page.company_title|default:"Vetri IT Systems" }}</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #f5fff7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    body { background: #f5fff7; font-family: Poppins, sans-serif; }
 
-    /* HEADER */
-    .admin-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 25px;
-      background: #fff;
-      border-bottom: 2px solid #0b1e70;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      flex-wrap: wrap;
-    }
-    .admin-header img { width: 85px; }
-    .admin-header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #0b1e70;
-      margin: 0;
-    }
-
-    /* SIGNUP BOX */
     .signup-box {
-      background: #fff;
-      border: 2px solid #0b1e70;
-      border-radius: 12px;
-      padding: 40px;
-      width: 420px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    }
-
-    .signup-box h2 { color: #0b1e70; font-weight: 700; }
-
-    /* INPUT WITH ICON */
-    .input-group-text {
-      background: #0b1e70;
-      color: #fff;
-      border: none;
-      padding: 10px 14px;
-    }
-    .form-control {
-      border: 1px solid #0b1e70;
-      padding: 12px;
-    }
-
-    .btn-signup {
-      background: #0b1e70;
-      color: #fff;
-      padding: 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      border: none;
-      width: 100%;
-    }
-    .btn-signup:hover { background: #09144f; }
-
-    .btn-cancel {
-      border: 1px solid #0b1e70;
-      padding: 10px;
-      width: 100%;
-      background: #eafef2;
-      font-weight: 600;
-    }
-
-    /* RIGHT SIDE IMAGE */
-    .signup-image-box {
-      width: 480px;
-      max-width: 100%;
-      text-align: center;
+      background:#fff;
+      padding:40px;
+      width:420px;
+      border-radius:12px;
+      border:2px solid #0b1e70;
     }
 
     .signup-image-box img {
-      width: 100%;
-      border-radius: 12px;
-      /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); */
+      width:450px;
+      border-radius:12px;
     }
 
-    /* Hide image on small mobile screens */
-    @media (max-width: 768px) {
-      .signup-image-box {
-        display: none;
-      }
+    /* Hide image on mobile */
+    @media(max-width: 768px) {
+      .signup-image-box { display:none; }
     }
+
+    .btn-signup {
+      background:#0b1e70;
+      color:#fff;
+      width:100%;
+      padding:12px;
+      border:none;
+    }
+
+    .btn-signup:hover { background:#08134c; }
   </style>
 </head>
 
 <body>
 
 <!-- HEADER -->
-<div class="admin-header">
-  <img src="{% static 'images/logo.jpeg' %}" alt="logo">
-  <div>
-    <h1>{{ page.company_name|default:"VETRI IT SYSTEMS" }}</h1>
-    <p style="color:#233;font-size:18px;margin:0;">{{ page.hero_subtitle|default:"-Invoice Generator-" }}</p>
-  </div>
+<div class="admin-header w-100 bg-white shadow-sm py-4">
+    <div class="container d-flex align-items-center justify-content-center">
+
+        <!-- LEFT: LOGO -->
+        <div class="d-flex align-items-center">
+            <img src="{% static 'images/logo.jpeg' %}" 
+                 alt="logo" 
+                 style="width:90px;">
+        </div>
+
+        <!-- RIGHT: TITLE (Perfect Center Alignment) -->
+        <div class="text-end d-flex flex-column justify-content-center" style="line-height: 1.2;">
+            <h1 class="m-0" style="font-weight:600; font-size:28px; color:#0b1e70;">
+                VETRI IT SYSTEMS
+            </h1>
+            <h5 class="m-0" style="color:#233; font-weight:500; font-size:22px; padding-right:30px;">
+                -Invoice Generator-
+            </h5>
+        </div>
+
+    </div>
 </div>
 
+
+
 <!-- SIGNUP SECTION -->
-<div class="container mt-5 mb-5">
+<div class="container mt-5 d-flex justify-content-center align-items-center gap-5 flex-wrap">
 
-  <div class="d-flex justify-content-center align-items-center flex-wrap gap-5">
-
-    <!-- SIGNUP FORM -->
+    <!-- FORM LEFT SIDE -->
     <div class="signup-box">
 
-      <h2 class="text-center mb-2">Sign Up!</h2>
-      <p class="text-center">Create your free account</p>
+        <h3 class="text-center mb-3">Create Account</h3>
 
-      <form method="POST">
-        {% csrf_token %}
+        <form method="POST">
+          {% csrf_token %}
 
-        <div class="input-group mb-3">
-          <span class="input-group-text"><i class="bi bi-building"></i></span>
-          <input type="text" class="form-control" name="company_name" placeholder="Company Name" required>
-        </div>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-building"></i></span>
+            <input type="text" name="company_name" class="form-control" placeholder="Company Name" required>
+          </div>
 
-        <div class="input-group mb-3">
-          <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
-          <input type="email" class="form-control" name="email" placeholder="Email / Username" required>
-        </div>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+          </div>
 
-        <div class="input-group mb-3">
-          <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-          <input type="password" class="form-control" name="password" placeholder="Password" required>
-        </div>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" name="password" class="form-control" placeholder="Password" required>
+          </div>
 
-        <button class="btn-signup" type="submit">Create Account</button>
-        <button type="button" class="btn-cancel mt-2" onclick="window.location.href='{% url 'login' %}'">Cancel</button>
-      </form>
+          <button class="btn-signup" type="submit">Sign Up</button>
+          <button type="button" onclick="location.href='{% url 'login' %}'" class="btn btn-outline-dark mt-2 w-100">Cancel</button>
+        </form>
 
-      <p class="text-center mt-3">
-        Already registered?
-        <a href="{% url 'login' %}" style="color:#0b1e70;font-weight:600;">Login</a>
-      </p>
+        <p class="text-center mt-3">
+          Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
 
     </div>
 
     <!-- RIGHT SIDE IMAGE -->
     <div class="signup-image-box">
-      <img src="{% static 'images/login.png' %}" alt="Signup Image">
+        <img src="{% static 'images/login.png' %}" alt="Signup Image">
     </div>
 
-  </div>
 </div>
 
-<!-- ALERT MESSAGES -->
+<!-- ALERTS -->
 {% if messages %}
 <script>
   {% for message in messages %}
     Swal.fire({
-      icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}",
+      icon: "{{ message.tags }}",
       title: "{{ message }}",
       timer: 2500,
       showConfirmButton: false
@@ -174,8 +126,6 @@
   {% endfor %}
 </script>
 {% endif %}
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
 </body>
 </html>

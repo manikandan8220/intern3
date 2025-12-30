@@ -1,348 +1,380 @@
-{% load static %}
+{% extends "invoice/base.html" %}
 {% load humanize %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>{{ navbar.site_name }}</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <!-- GOOGLE MATERIAL ICONS -->
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-  <style>
-/* ===================== NAVBAR ===================== */
-.navbar-custom {
-    padding-top: 18px;
-    padding-bottom: 18px;
-    height: 150px;
-    font-size: 29px;
-    color: {{ navbar.text_color }};
+{% block content %}
 
-    /* Sticky part */
-    position: sticky;
-    top: 0;
-    z-index: 9999;  
-}
+<div class="container mt-4">
+  <!-- HEADER -->
+  <div class="header-wrap d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <h1 class="page-title m-0">Invoices</h1>
 
-/* Logo + text */
-.navbar-logo-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.navbar-logo-title img {
-    width: 90px;
-    height: 90px;
-    border-radius: 40px;
-}
-
-/* Menu Items */
-.navbar-custom a {
-    color: #d4d4d4;
-    font-size: 30px;
-    font-weight: 600;
-    padding: 0 12px;
-    transition: 0.3s;
-}
-.navbar-custom a:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* Login | SignUp gap */
-.navbar-auth {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Divider line '|' */
-.navbar-auth span {
-    font-weight: bold;
-    opacity: 0.7;
-}
-
-/* NAVBAR BACKGROUND PATTERN */
-.navbar-pattern {
-    background-color: #1d2257;
-    background-image:
-        linear-gradient(60deg, rgba(255,255,255,0.07) 1px, transparent 1px),
-        linear-gradient(-60deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-    background-size: 40px 40px;
-}
-
-
-/* ..............content page......................... */
-
-
-  .page-title {
-        font-size: 40px;
-        font-weight: 800;
-        color: #1e2a97;
-    }
-
-    .year-row {
-        background: #eefdf0 !important;
-        font-weight: 700;
-        font-size: 18px;
-    }
-
-    .table-row:hover {
-        background: #f7f7f7;
-    }
-
-    .search-box {
-        width: 260px;
-        border: 2px solid #b9b9b9;
-        border-radius: 6px;
-        padding: 8px 12px;
-    }
-
-    .btn-new {
-        background: #0b1a79;
-        color: white;
-        font-weight: 600;
-        padding: 10px 18px;
-        border-radius: 7px;
-    }
-
-    .btn-new:hover {
-        background: #020c55;
-        color: white;
-    }
-
-    .action-btn {
-        padding: 5px 10px;
-        border-radius: 6px;
-    }
-
-
-
-
-    /* ===== Service Box Section ===== */
-
-
-
-    .container-box {
-      background-color: rgb(234, 241, 234);
-      width: 100%;
-      margin: 60px auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 150px;
-    }
-
-    .info-box {
-      width: 300px;
-      text-align: center;
-      border-radius: 15px;
-      padding: 25px 20px;
-      transition: all 0.3s ease;
-    }
-
-    .info-box:hover {
-      transform: translateY(-8px);
-    }
-
-    .info-box img {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 15px;
-    }
-
-    .info-box .title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #333;
-    }
-
-    .info-box .subtitle {
-      font-size: 1rem;
-      color: #555;
-      margin-top: 8px;
-    }
-
-    a.info-link {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    @media (max-width: 768px) {
-      .info-box {
-        width: 100%;
-        max-width: 350px;
-      }
-      .container {
-        padding: 15px;
-      }
-    }
-
-
-
-    /* ===== Sticky Header ===== */
-.sticky-header {
-    position: sticky;
-    top: 150px; /* same as navbar height */
-    z-index: 999; 
-    background-color: #fff; /* to cover content behind */
-    padding-top: 15px;
-    padding-bottom: 15px;
-}
-
-  </style>
-</head>
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-custom navbar-pattern">
-
-  <div class="container-fluid">
-
-    <!-- LOGO + TEXT -->
-    <div class="navbar-logo-title">
-      {% if navbar.logo %}
-      <img src="{{ navbar.logo.url }}" alt="Logo">
-      {% endif %}
-      <div>
-        <h5 class="mb-0 fw-bold">{{ navbar.site_name }}</h5>
-        <small>{{ navbar.subtitle }}</small>
-      </div>
-    </div>
-
-    <!-- CENTER MENU -->
-    <ul class="navbar-nav mx-auto" style="font-size: 20px;">
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'home' %}">{{ navbar.home }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'client' %}">{{ navbar.client }}</a>
-      </li>
-      <li class="nav-item mx-3">
-        <a class="nav-link" href="{% url 'invoices' %}">{{ navbar.invoices }}</a>
-      </li>
-    </ul>
-
-    <!-- LOGIN + SIGNUP -->
-    <div class="navbar-auth">
-      <a class="nav-link" href="{% url 'login' %}">{{ navbar.login }}</a>
-      <span>|</span>
-      <a class="nav-link" href="{% url 'signup' %}">{{ navbar.signup }}</a>
+    <div class="d-flex gap-3 align-items-center header-actions">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by Client">
+      <a href="{% url 'invoice_create' %}" class="btn btn-new">➕ New Invoice</a>
     </div>
   </div>
-</nav>
 
+  <!-- TABLE -->
+  <div class="table-container">
+    <table class="table invoice-table" id="invoiceTable">
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Balance Due</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
 
+      <tbody>
+        {% for inv in invoices %}
+        <tr class="table-row">
+          <td data-label="Invoice">{{ inv.invoice_number }}</td>
+          <td data-label="Client" class="client-name">{{ inv.client.name }}</td>
+          <td data-label="Date">{{ inv.invoice_date|date:"d-m-Y" }}</td>
+          <td data-label="Balance" class="fw-semibold">₹ {{ inv.amount_due|intcomma }}</td>
+          <td data-label="Actions" class="text-end">
+            <a href="{% url 'invoice_success' inv.id %}" class="btn btn-outline-primary btn-sm action-btn">
+              <span class="material-icons">visibility</span>
+            </a>
+            <a href="{% url 'delete_invoice' inv.id %}" class="btn btn-outline-danger btn-sm action-btn">
+              <span class="material-icons">delete</span>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
-
-<!-- ===== Invoice Table Section ===== -->
-
-
-
-
-
-<!-- ===== Invoice Table Section ===== -->
-<div class="container mt-4">
-    <!-- HEADER -->
-    <div class="sticky-header">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="page-title">Invoices</h1>
-
-            <div class="d-flex gap-3">
-                <input type="text" id="searchInput" class="search-box" placeholder="Search by Client">
-                <a href="{% url 'invoice_create' %}" class="btn btn-new">
-                    ➕ New Invoice
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- TABLE -->
-    <div class="table-responsive">
-        <table class="table table-borderless" id="invoiceTable">
-            <thead>
-                <tr class="border-bottom">
-                    <th>Invoice</th>
-                    <th>Client</th>
-                    <th>Date</th>
-                    <th>Balance Due</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr class="year-row">
-                    <td colspan="5">2025</td>
-                </tr>
-
-                {% for inv in invoices %}
-                <tr class="table-row border-bottom">
-                    <td>{{ inv.invoice_number }}</td>
-                    <td class="client-name">{{ inv.client.name|default:"Client Details" }}</td>
-                    <td>{{ inv.invoice_date|date:"d-m-Y" }}</td>
-                    <td>₹ {{ inv.amount_due }}</td>
-                    <td class="text-end">
-                        <a href="{% url 'invoice_success' inv.id %}" class="btn btn-outline-primary btn-sm action-btn" title="View Invoice">
-                            <span class="material-icons" style="font-size: 20px;">visibility</span>
-                        </a>
-                        <a href="{% url 'delete_invoice' inv.id %}" onclick="return confirm('Delete this invoice?');" class="btn btn-outline-danger btn-sm action-btn" title="Delete Invoice">
-                            <span class="material-icons" style="font-size: 20px;">delete</span>
-                        </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
 </div>
 
-<!-- 🔍 LIVE SEARCH FILTER SCRIPT -->
+<!-- ===== SERVICE BOXES ===== -->
+
+
+<div class="services-section">
+  <div class="container-box">
+    {% for box in service_boxes %}
+      <div class="info-box">
+        {% if box.image %}
+          <img src="{{ box.image.url }}" alt="{{ box.title }}">
+        {% endif %}
+
+        <h3 class="title">{{ box.title }}</h3>
+
+        {% if box.subtitle %}
+          <p class="subtitle">{{ box.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<!-- ================= STYLES ================= -->
+
+<style>
+
+/* ===== PAGE ===== */
+.page-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1e2a97;
+}
+
+.search-box {
+  width: 260px;
+  border: 2px solid #b9b9b9;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.search-box:focus {
+  border-color: #1e2a97;
+  outline: none;
+}
+
+.btn-new {
+  background: #0b1a79;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 7px;
+}
+
+.btn-new:hover {
+  background: #050f57;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+  max-height: 70vh;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.invoice-table thead th {
+  font-size: 22px;
+  font-weight: 700;
+  color: #555;
+  padding: 12px;
+}
+
+.invoice-table tbody tr {
+  background: #f9f9f9;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.invoice-table tbody tr:hover {
+  background: #eef1ff;
+}
+
+.invoice-table td {
+  padding: 14px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.action-btn {
+  padding: 6px 8px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+/* ---------- LARGE TABLET (≤ 992px) ---------- */
+@media (max-width: 992px) {
+
+  .page-title {
+    font-size: 34px;
+    text-align: center;
+  }
+
+  .search-box {
+    width: 220px;
+  }
+
+  .invoice-table thead th {
+    font-size: 18px;
+  }
+
+  .invoice-table td {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+
+/* ---------- MOBILE (≤ 768px) ---------- */
+@media (max-width: 768px) {
+
+  /* HEADER STACK */
+  .header-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .search-box,
+  .btn-new {
+    width: 100%;
+  }
+
+  .page-title {
+    font-size: 26px;
+    text-align: center;
+  }
+
+  /* TABLE → CARD VIEW */
+  .invoice-table thead {
+    display: none;
+  }
+
+  .invoice-table tbody tr {
+    display: block;
+    background: #f9f9f9;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 12px;
+  }
+
+  .invoice-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 6px;
+    font-size: 15px;
+    border-bottom: 1px solid #e1e1e1;
+  }
+
+  .invoice-table td:last-child {
+    border-bottom: none;
+  }
+
+  .invoice-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #333;
+  }
+
+  .action-btn {
+    padding: 4px 6px;
+  }
+}
+
+
+/* ---------- SMALL MOBILE (≤ 480px) ---------- */
+@media (max-width: 480px) {
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .invoice-table td {
+    font-size: 14px;
+  }
+
+  .action-btn span {
+    font-size: 18px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== SERVICE BOXES ===== */
+
+
+
+.services-section {
+  background-color: #a7dcc5;
+  padding: 30px 20px;
+}
+
+.container-box {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+
+.info-box {
+  flex: 1;
+  min-width: 260px;
+  max-width: 320px;
+  text-align: center;
+}
+
+
+.info-box img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #050606;
+  margin-bottom: 12px;
+}
+
+
+.subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #0a0a0a;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .container-box {
+    justify-content: center;
+    gap: 60px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .services-section {
+    padding: 60px 15px;
+  }
+
+  .container-box {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .info-box {
+    max-width: 100%;
+  }
+
+  .info-box img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+}
+
+
+</style>
+
+<!-- ================= SEARCH SCRIPT ================= -->
 
 <script>
 document.getElementById("searchInput").addEventListener("keyup", function() {
-    var filter = this.value.toLowerCase();
-    var rows = document.querySelectorAll("#invoiceTable tbody .table-row");
+  let filter = this.value.toLowerCase();
+  let rows = document.querySelectorAll(".table-row");
 
-    rows.forEach(function(row) {
-        var clientName = row.querySelector(".client-name").textContent.toLowerCase();
-
-        if (clientName.includes(filter)) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
-        }
-    });
+  rows.forEach(row => {
+    let name = row.querySelector(".client-name").textContent.toLowerCase();
+    row.style.display = name.includes(filter) ? "" : "none";
+  });
 });
 </script>
 
-
-
-
-
-
-<!-- ===== Service Boxes ===== -->
-
-
-<div class="container-box">
-  {% for box in service_boxes %}
-  <a href="#" class="info-link">
-    <div class="info-box">
-      {% if box.image %}
-      <img src="{{ box.image.url }}" alt="{{ box.title }}">
-      {% endif %}
-      <div class="title">{{ box.title }}</div>
-      {% if box.subtitle %}
-      <div class="subtitle">{{ box.subtitle }}</div>
-      {% endif %}
-    </div>
-  </a>
-  {% empty %}
-  <p class="text-center text-muted">No service boxes available.</p>
-  {% endfor %}
-</div>
-
-</body>
-</html>
+{% endblock %}
